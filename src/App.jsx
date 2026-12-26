@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+
+import { useState, useEffect, useMemo } from "react";
 import SpaceIntro from "./SpaceIntro";
 
 import {
@@ -30,8 +31,6 @@ import "./App.css";
 ====================================== */
 
 const interactiveStyles = `
-/* MAGNETIC BUTTONS */
-
 .primary-btn,
 .secondary-btn,
 .nav-button,
@@ -43,15 +42,11 @@ const interactiveStyles = `
   will-change: translate;
 }
 
-/* GALAXY PARTICLES */
-
 .space-star {
   translate: var(--particle-x, 0px) var(--particle-y, 0px);
   transition: translate 0.16s ease-out;
   will-change: translate;
 }
-
-/* PROJECT CARD INNER TILT */
 
 .project-tilt-inner {
   transform:
@@ -63,8 +58,6 @@ const interactiveStyles = `
   width: 100%;
   height: 100%;
 }
-
-/* PROJECT CARD MOUSE GLOW */
 
 .orbit-project-card {
   --mx: 50%;
@@ -91,14 +84,10 @@ const interactiveStyles = `
   opacity: 1;
 }
 
-/* CARD DEPTH */
-
 .skill-card,
 .orbit-project-card {
   transform-style: preserve-3d;
 }
-
-/* TOUCH DEVICES */
 
 @media (hover: none) {
   .primary-btn,
@@ -109,10 +98,16 @@ const interactiveStyles = `
   .certificate-view,
   .space-star {
     translate: none;
+    will-change: auto;
   }
 
   .project-tilt-inner {
     transform: none;
+    transition: none;
+  }
+
+  .orbit-project-card::after {
+    display: none;
   }
 }
 
@@ -172,6 +167,9 @@ function SkillCard({ skill, index }) {
   });
 
   const handlePointerMove = (event) => {
+    // Do not calculate 3D effects on touch devices
+    if (event.pointerType !== "mouse") return;
+
     const rect = event.currentTarget.getBoundingClientRect();
 
     const x = (event.clientX - rect.left) / rect.width;
@@ -195,7 +193,7 @@ function SkillCard({ skill, index }) {
       initial={{ opacity: 0, y: 35 }}
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ y: -9, scale: 1.035 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ delay: index * 0.07, duration: 0.5 }}
       style={{
         rotateX,
@@ -231,6 +229,8 @@ function SkillCard({ skill, index }) {
 
 function ProjectCard({ project, index }) {
   const handlePointerMove = (event) => {
+    if (event.pointerType !== "mouse") return;
+
     const rect = event.currentTarget.getBoundingClientRect();
 
     const x = (event.clientX - rect.left) / rect.width;
@@ -242,7 +242,9 @@ function ProjectCard({ project, index }) {
     event.currentTarget.style.setProperty("--mx", `${x * 100}%`);
     event.currentTarget.style.setProperty("--my", `${y * 100}%`);
 
-    const inner = event.currentTarget.querySelector(".project-tilt-inner");
+    const inner = event.currentTarget.querySelector(
+      ".project-tilt-inner"
+    );
 
     if (inner) {
       inner.style.setProperty("--tilt-x", `${rotateX}deg`);
@@ -251,7 +253,9 @@ function ProjectCard({ project, index }) {
   };
 
   const resetCard = (event) => {
-    const inner = event.currentTarget.querySelector(".project-tilt-inner");
+    const inner = event.currentTarget.querySelector(
+      ".project-tilt-inner"
+    );
 
     if (inner) {
       inner.style.setProperty("--tilt-x", "0deg");
@@ -277,7 +281,9 @@ function ProjectCard({ project, index }) {
 
           <div className="project-icon">{project.icon}</div>
 
-          <span className="project-category">{project.category}</span>
+          <span className="project-category">
+            {project.category}
+          </span>
 
           <h3>{project.name}</h3>
 
@@ -304,15 +310,23 @@ function ProjectCard({ project, index }) {
 ====================================== */
 
 function GalaxyBackground() {
-  const stars = Array.from({ length: 320 }, (_, i) => ({
-    id: i,
-    left: `${(i * 73.17 + 11.3) % 100}%`,
-    top: `${(i * 47.91 + 19.7) % 100}%`,
-    delay: `${(i % 17) * -0.55}s`,
-    duration: `${2.5 + (i % 7)}s`,
-    size: `${i % 13 === 0 ? 3 : i % 4 === 0 ? 2 : 1}px`,
-    bright: i % 9 === 0,
-  }));
+  const isMobile =
+    typeof window !== "undefined" &&
+    window.matchMedia("(max-width: 768px)").matches;
+
+  const stars = useMemo(() => {
+    const count = isMobile ? 90 : 320;
+
+    return Array.from({ length: count }, (_, i) => ({
+      id: i,
+      left: `${(i * 73.17 + 11.3) % 100}%`,
+      top: `${(i * 47.91 + 19.7) % 100}%`,
+      delay: `${(i % 17) * -0.55}s`,
+      duration: `${2.5 + (i % 7)}s`,
+      size: `${i % 13 === 0 ? 3 : i % 4 === 0 ? 2 : 1}px`,
+      bright: i % 9 === 0,
+    }));
+  }, [isMobile]);
 
   return (
     <div className="space-background" aria-hidden="true">
@@ -428,6 +442,8 @@ function CertificateCard({ certificate }) {
 
 function App() {
   const [showIntro, setShowIntro] = useState(true);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const roles = [
     "Java Developer",
@@ -435,9 +451,6 @@ function App() {
     "Embedded Systems Engineer",
     "Electrical Engineering Student",
   ];
-
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -588,6 +601,9 @@ function App() {
   ====================================== */
 
   const handlePointerMove = (event) => {
+    // Important: skip all these effects on mobile touch
+    if (event.pointerType !== "mouse") return;
+
     const portfolio = event.currentTarget;
     const bounds = portfolio.getBoundingClientRect();
 
@@ -1087,7 +1103,7 @@ function App() {
             className="experience-card"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.7 }}
           >
             <div className="experience-topline">
