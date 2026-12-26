@@ -1,0 +1,290 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================
+   FULL SCREEN GALAXY INTRO
+========================================== */
+
+.space-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: 99999;
+  isolation: isolate;
+  background: #02010b;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+}
+
+/* 3D Canvas */
+
+.space-intro canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1;
+}
+
+/* ==========================================
+   NEBULA BACKGROUND
+========================================== */
+
+.galaxy-nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  mix-blend-mode: screen;
+}
+
+.nebula-one {
+  width: 55vw;
+  height: 45vw;
+  top: 10%;
+  left: -15%;
+  background: radial-gradient(
+    ellipse,
+    rgba(92, 32, 180, 0.6),
+    rgba(32, 20, 100, 0.15),
+    transparent 70%
+  );
+  animation: nebulaFloat 9s ease-in-out infinite alternate;
+}
+
+.nebula-two {
+  width: 50vw;
+  height: 45vw;
+  bottom: -15%;
+  right: -10%;
+  background: radial-gradient(
+    ellipse,
+    rgba(0, 125, 255, 0.4),
+    rgba(90, 20, 170, 0.18),
+    transparent 70%
+  );
+  animation: nebulaFloat 12s ease-in-out infinite alternate-reverse;
+}
+
+.nebula-three {
+  width: 35vw;
+  height: 35vw;
+  top: 30%;
+  right: 20%;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 40, 180, 0.2),
+    transparent 70%
+  );
+}
+
+@keyframes nebulaFloat {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(0.95);
+  }
+
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.12);
+  }
+}
+
+/* ==========================================
+   CINEMATIC OVERLAY
+========================================== */
+
+.space-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 15%,
+      rgba(2, 1, 12, 0.1) 55%,
+      rgba(2, 1, 12, 0.75) 100%
+    );
+}
+
+.space-intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.12;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.04) 3px
+  );
+}
+
+/* ==========================================
+   INTRO TEXT
+========================================== */
+
+.intro-content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.intro-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(9px, 1.1vw, 13px);
+  font-weight: 500;
+  color: #a8caff;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+  text-shadow: 0 0 15px rgba(90, 160, 255, 0.8);
+}
+
+.intro-content h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(32px, 7vw, 82px);
+  font-weight: 800;
+  letter-spacing: clamp(2px, 0.8vw, 9px);
+  line-height: 1.2;
+  margin: 0;
+  background: linear-gradient(
+    110deg,
+    #ffffff 5%,
+    #c5b7ff 30%,
+    #75d8ff 65%,
+    #ffffff 95%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px rgba(105, 120, 255, 0.45));
+  animation: titleShine 3s linear infinite;
+}
+
+@keyframes titleShine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.intro-role {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(10px, 1.5vw, 15px);
+  font-weight: 500;
+  letter-spacing: 5px;
+  color: #8bdcff;
+  margin-top: 20px;
+  text-shadow: 0 0 18px rgba(75, 180, 255, 0.8);
+}
+
+/* ==========================================
+   LOADING BAR
+========================================== */
+
+.intro-loading {
+  width: min(260px, 70vw);
+  margin-top: 45px;
+}
+
+.loading-track {
+  width: 100%;
+  height: 2px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 12px rgba(110, 150, 255, 0.2);
+}
+
+.loading-progress {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #8a5cff,
+    #56caff,
+    #ffffff
+  );
+  box-shadow: 0 0 15px #70caff;
+}
+
+.intro-loading p {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: rgba(190, 210, 255, 0.8);
+  margin-top: 13px;
+}
+
+/* ==========================================
+   CORNER DETAILS
+========================================== */
+
+.intro-corner {
+  position: absolute;
+  z-index: 6;
+  bottom: 28px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.intro-corner span {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(190, 210, 255, 0.55);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .intro-content h1 {
+    letter-spacing: 2px;
+  }
+
+  .intro-label {
+    letter-spacing: 3px !important;
+  }
+
+  .intro-role {
+    letter-spacing: 3px;
+  }
+
+  .intro-corner {
+    left: 15px;
+    right: 15px;
+    bottom: 18px;
+  }
+
+  .intro-corner span {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .nebula-one,
+  .nebula-two {
+    width: 90vw;
+    height: 90vw;
+    filter: blur(60px);
+  }
+}
