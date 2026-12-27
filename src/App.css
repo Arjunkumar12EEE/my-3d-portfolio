@@ -4047,3 +4047,37 @@ nav a:hover {
     height: 330px;
   }
 }
+.navbar {
+  height: 90px;
+  max-width: 1400px;
+  margin: auto;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 20;
+  border-bottom: 1px solid #ffffff12;
+  background: #050713a8;
+  backdrop-filter: blur(18px);
+}
+
+/* AK Logo */
+.logo {
+  margin-right: 100px;
+  flex-shrink: 0;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  flex: 1;
+}
+
+/* Let's Talk */
+.nav-button {
+  margin-left: 40px;
+  flex-shrink: 0;
+}
