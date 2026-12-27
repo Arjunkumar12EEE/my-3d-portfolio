@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useMemo } from "react";
 import SpaceIntro from "./SpaceIntro";
 
@@ -26,9 +25,9 @@ import {
 
 import "./App.css";
 
-/* ======================================
-   INTERACTIVE EFFECT STYLES
-====================================== */
+/* =========================================
+   OPTIMIZED INTERACTIVE STYLES
+========================================= */
 
 const interactiveStyles = `
 .primary-btn,
@@ -37,15 +36,25 @@ const interactiveStyles = `
 .social-links a,
 .mobile-menu,
 .certificate-view {
-  translate: var(--mag-x, 0px) var(--mag-y, 0px);
-  transition: translate 0.18s ease, box-shadow 0.3s ease;
-  will-change: translate;
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+  will-change: transform;
 }
 
-.space-star {
-  translate: var(--particle-x, 0px) var(--particle-y, 0px);
-  transition: translate 0.16s ease-out;
-  will-change: translate;
+.space-background {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+}
+
+.space-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    350px circle at var(--pointer-x) var(--pointer-y),
+    rgba(34, 211, 238, 0.09),
+    transparent 75%
+  );
 }
 
 .project-tilt-inner {
@@ -54,7 +63,7 @@ const interactiveStyles = `
     rotateX(var(--tilt-x, 0deg))
     rotateY(var(--tilt-y, 0deg));
   transform-style: preserve-3d;
-  transition: transform 0.18s ease-out;
+  transition: transform 0.2s ease-out;
   width: 100%;
   height: 100%;
 }
@@ -90,19 +99,8 @@ const interactiveStyles = `
 }
 
 @media (hover: none) {
-  .primary-btn,
-  .secondary-btn,
-  .nav-button,
-  .social-links a,
-  .mobile-menu,
-  .certificate-view,
-  .space-star {
-    translate: none;
-    will-change: auto;
-  }
-
   .project-tilt-inner {
-    transform: none;
+    transform: none !important;
     transition: none;
   }
 
@@ -112,18 +110,18 @@ const interactiveStyles = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .space-star,
-  .project-tilt-inner,
-  .primary-btn,
-  .secondary-btn {
-    transition: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 `;
 
-/* ======================================
+/* =========================================
    CERTIFICATES DATA
-====================================== */
+========================================= */
 
 const certificates = [
   {
@@ -148,9 +146,9 @@ const certificates = [
   },
 ];
 
-/* ======================================
+/* =========================================
    SKILL CARD
-====================================== */
+========================================= */
 
 function SkillCard({ skill, index }) {
   const rawX = useMotionValue(0);
@@ -158,16 +156,15 @@ function SkillCard({ skill, index }) {
 
   const rotateX = useSpring(rawX, {
     stiffness: 180,
-    damping: 18,
+    damping: 22,
   });
 
   const rotateY = useSpring(rawY, {
     stiffness: 180,
-    damping: 18,
+    damping: 22,
   });
 
   const handlePointerMove = (event) => {
-    // Do not calculate 3D effects on touch devices
     if (event.pointerType !== "mouse") return;
 
     const rect = event.currentTarget.getBoundingClientRect();
@@ -175,8 +172,8 @@ function SkillCard({ skill, index }) {
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
 
-    rawX.set((0.5 - y) * 16);
-    rawY.set((x - 0.5) * 18);
+    rawX.set((0.5 - y) * 10);
+    rawY.set((x - 0.5) * 12);
 
     event.currentTarget.style.setProperty("--mx", `${x * 100}%`);
     event.currentTarget.style.setProperty("--my", `${y * 100}%`);
@@ -190,11 +187,11 @@ function SkillCard({ skill, index }) {
   return (
     <motion.div
       className="skill-card"
-      initial={{ opacity: 0, y: 35 }}
+      initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -9, scale: 1.035 }}
+      whileHover={{ y: -7, scale: 1.025 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ delay: index * 0.07, duration: 0.5 }}
+      transition={{ delay: index * 0.05, duration: 0.4 }}
       style={{
         rotateX,
         rotateY,
@@ -223,28 +220,27 @@ function SkillCard({ skill, index }) {
   );
 }
 
-/* ======================================
+/* =========================================
    PROJECT CARD
-====================================== */
+========================================= */
 
 function ProjectCard({ project, index }) {
   const handlePointerMove = (event) => {
     if (event.pointerType !== "mouse") return;
 
-    const rect = event.currentTarget.getBoundingClientRect();
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
 
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
 
-    const rotateX = (0.5 - y) * 12;
-    const rotateY = (x - 0.5) * 14;
+    const rotateX = (0.5 - y) * 10;
+    const rotateY = (x - 0.5) * 12;
 
-    event.currentTarget.style.setProperty("--mx", `${x * 100}%`);
-    event.currentTarget.style.setProperty("--my", `${y * 100}%`);
+    card.style.setProperty("--mx", `${x * 100}%`);
+    card.style.setProperty("--my", `${y * 100}%`);
 
-    const inner = event.currentTarget.querySelector(
-      ".project-tilt-inner"
-    );
+    const inner = card.querySelector(".project-tilt-inner");
 
     if (inner) {
       inner.style.setProperty("--tilt-x", `${rotateX}deg`);
@@ -305,24 +301,25 @@ function ProjectCard({ project, index }) {
   );
 }
 
-/* ======================================
-   GALAXY BACKGROUND
-====================================== */
+/* =========================================
+   OPTIMIZED GALAXY BACKGROUND
+========================================= */
 
 function GalaxyBackground() {
   const isMobile =
     typeof window !== "undefined" &&
     window.matchMedia("(max-width: 768px)").matches;
 
+  // Reduced star count to improve performance
   const stars = useMemo(() => {
-    const count = isMobile ? 90 : 320;
+    const count = isMobile ? 45 : 100;
 
     return Array.from({ length: count }, (_, i) => ({
       id: i,
       left: `${(i * 73.17 + 11.3) % 100}%`,
       top: `${(i * 47.91 + 19.7) % 100}%`,
       delay: `${(i % 17) * -0.55}s`,
-      duration: `${2.5 + (i % 7)}s`,
+      duration: `${3 + (i % 6)}s`,
       size: `${i % 13 === 0 ? 3 : i % 4 === 0 ? 2 : 1}px`,
       bright: i % 9 === 0,
     }));
@@ -354,8 +351,6 @@ function GalaxyBackground() {
         <span
           key={star.id}
           className="space-star"
-          data-star-x={parseFloat(star.left)}
-          data-star-y={parseFloat(star.top)}
           style={{
             left: star.left,
             top: star.top,
@@ -378,9 +373,9 @@ function GalaxyBackground() {
   );
 }
 
-/* ======================================
+/* =========================================
    CERTIFICATE CARD
-====================================== */
+========================================= */
 
 function CertificateCard({ certificate }) {
   const [showCertificate, setShowCertificate] = useState(false);
@@ -389,8 +384,8 @@ function CertificateCard({ certificate }) {
     <>
       <motion.div
         className="certificate-card"
-        whileHover={{ y: -12, scale: 1.03 }}
-        transition={{ duration: 0.3 }}
+        whileHover={{ y: -9, scale: 1.025 }}
+        transition={{ duration: 0.25 }}
       >
         <div className="certificate-glow" />
 
@@ -421,6 +416,7 @@ function CertificateCard({ certificate }) {
           <button
             className="certificate-close"
             onClick={() => setShowCertificate(false)}
+            aria-label="Close certificate"
           >
             <X size={25} />
           </button>
@@ -428,7 +424,7 @@ function CertificateCard({ certificate }) {
           <img
             src={certificate.image}
             alt={certificate.title}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(event) => event.stopPropagation()}
           />
         </div>
       )}
@@ -436,9 +432,9 @@ function CertificateCard({ certificate }) {
   );
 }
 
-/* ======================================
+/* =========================================
    MAIN APP
-====================================== */
+========================================= */
 
 function App() {
   const [showIntro, setShowIntro] = useState(true);
@@ -455,7 +451,7 @@ function App() {
   useEffect(() => {
     const timer = setInterval(() => {
       setRoleIndex((previous) => (previous + 1) % roles.length);
-    }, 2500);
+    }, 2800);
 
     return () => clearInterval(timer);
   }, []);
@@ -597,90 +593,40 @@ function App() {
   ];
 
   /* ======================================
-     MOUSE INTERACTION
+     OPTIMIZED MOUSE INTERACTION
   ====================================== */
 
   const handlePointerMove = (event) => {
-    // Important: skip all these effects on mobile touch
     if (event.pointerType !== "mouse") return;
 
     const portfolio = event.currentTarget;
-    const bounds = portfolio.getBoundingClientRect();
-
-    const mouseX = event.clientX;
-    const mouseY = event.clientY;
-
-    const x = ((mouseX - bounds.left) / bounds.width) * 100;
-    const y = ((mouseY - bounds.top) / bounds.height) * 100;
-
-    /* NEON GLOW */
-
     const background = portfolio.querySelector(".space-background");
 
-    if (background) {
-      background.style.setProperty("--pointer-x", `${x}%`);
-      background.style.setProperty("--pointer-y", `${y}%`);
-    }
+    if (!background) return;
 
-    /* GALAXY PARTICLES */
+    const bounds = portfolio.getBoundingClientRect();
 
-    const stars = portfolio.querySelectorAll(".space-star");
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100;
 
-    stars.forEach((star) => {
-      const starX = Number(star.dataset.starX);
-      const starY = Number(star.dataset.starY);
+    // Only update the background glow.
+    // Avoid looping through every star on every mouse movement.
+    background.style.setProperty("--pointer-x", `${x}%`);
+    background.style.setProperty("--pointer-y", `${y}%`);
 
-      const dx = starX - x;
-      const dy = starY - y;
-
-      const distance = Math.sqrt(dx * dx + dy * dy);
-      const strength = Math.max(0, 1 - distance / 18);
-
-      star.style.setProperty(
-        "--particle-x",
-        `${dx * strength * 0.7}px`
-      );
-
-      star.style.setProperty(
-        "--particle-y",
-        `${dy * strength * 0.7}px`
-      );
-    });
-
-    /* MAGNETIC BUTTONS */
-
-    const magneticElements = portfolio.querySelectorAll(
+    // Lightweight magnetic effect for the element under the cursor.
+    const target = event.target.closest(
       ".primary-btn, .secondary-btn, .nav-button, .social-links a, .mobile-menu, .certificate-view"
     );
 
-    magneticElements.forEach((element) => {
-      const rect = element.getBoundingClientRect();
+    if (target) {
+      const rect = target.getBoundingClientRect();
 
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
 
-      const dx = mouseX - centerX;
-      const dy = mouseY - centerY;
-
-      const distance = Math.sqrt(dx * dx + dy * dy);
-
-      if (distance < 110) {
-        const strength = 1 - distance / 110;
-
-        element.style.setProperty(
-          "--mag-x",
-          `${dx * strength * 0.18}px`
-        );
-
-        element.style.setProperty(
-          "--mag-y",
-          `${dy * strength * 0.18}px`
-        );
-      } else {
-        element.style.setProperty("--mag-x", "0px");
-        element.style.setProperty("--mag-y", "0px");
-      }
-    });
+      target.style.transform = `translate(${dx * 0.08}px, ${dy * 0.08}px)`;
+    }
   };
 
   const handlePointerLeave = (event) => {
@@ -691,14 +637,8 @@ function App() {
         ".primary-btn, .secondary-btn, .nav-button, .social-links a, .mobile-menu, .certificate-view"
       )
       .forEach((element) => {
-        element.style.setProperty("--mag-x", "0px");
-        element.style.setProperty("--mag-y", "0px");
+        element.style.transform = "";
       });
-
-    portfolio.querySelectorAll(".space-star").forEach((star) => {
-      star.style.setProperty("--particle-x", "0px");
-      star.style.setProperty("--particle-y", "0px");
-    });
   };
 
   return (
@@ -713,7 +653,7 @@ function App() {
         )}
       </AnimatePresence>
 
-      {/* EXISTING PORTFOLIO */}
+      {/* MAIN PORTFOLIO */}
 
       <motion.main
         className="portfolio"
@@ -721,24 +661,24 @@ function App() {
         onPointerLeave={handlePointerLeave}
         initial={{
           opacity: 0,
-          scale: 1.035,
-          filter: "blur(18px) brightness(1.9)",
+          scale: 1.025,
+          filter: "blur(12px)",
         }}
         animate={
           showIntro
             ? {
                 opacity: 0,
-                scale: 1.035,
-                filter: "blur(18px) brightness(1.9)",
+                scale: 1.025,
+                filter: "blur(12px)",
               }
             : {
                 opacity: 1,
                 scale: 1,
-                filter: "blur(0px) brightness(1)",
+                filter: "blur(0px)",
               }
         }
         transition={{
-          duration: 1.25,
+          duration: 0.9,
           ease: [0.22, 1, 0.36, 1],
         }}
       >
@@ -800,9 +740,9 @@ function App() {
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 35 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9 }}
+              transition={{ duration: 0.8 }}
             >
               BUILDING
               <br />
@@ -813,9 +753,9 @@ function App() {
 
             <motion.h2
               key={roleIndex}
-              initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+              initial={{ opacity: 0, y: 15, filter: "blur(5px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
               className="typing-role"
             >
               {roles[roleIndex]}
@@ -1012,7 +952,9 @@ function App() {
               <div className="core-ring core-ring-two" />
 
               <span className="core-label">
-                ARJUN<br />DEV CORE
+                ARJUN
+                <br />
+                DEV CORE
               </span>
             </div>
 
@@ -1082,7 +1024,7 @@ function App() {
           </div>
         </section>
 
-        {/* INTERNSHIP EXPERIENCE */}
+        {/* EXPERIENCE */}
 
         <section className="experience-preview" id="experience">
           <div className="hud-section-header">
@@ -1101,10 +1043,10 @@ function App() {
 
           <motion.div
             className="experience-card"
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.6 }}
           >
             <div className="experience-topline">
               <div className="experience-icon">
@@ -1197,9 +1139,11 @@ function App() {
                 className={`contact-card ${item.className}`}
                 target={item.download ? undefined : "_blank"}
                 rel={item.download ? undefined : "noreferrer"}
-                download={item.download ? "Arjun-Kumar-Resume.pdf" : undefined}
-                whileHover={{ y: -8, scale: 1.025 }}
-                transition={{ duration: 0.25 }}
+                download={
+                  item.download ? "Arjun-Kumar-Resume.pdf" : undefined
+                }
+                whileHover={{ y: -6, scale: 1.02 }}
+                transition={{ duration: 0.2 }}
               >
                 <div className="contact-card-icon">
                   {item.icon}
@@ -1208,6 +1152,7 @@ function App() {
                 <div className="contact-card-content">
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
+
                   <span className="contact-card-action">
                     {item.label} <ExternalLink size={14} />
                   </span>
@@ -1218,9 +1163,11 @@ function App() {
 
           <div className="contact-direct">
             <span>DIRECT CONTACT</span>
+
             <a href="tel:+916380134300">
               <Phone size={17} /> +91 63801 34300
             </a>
+
             <a href="mailto:arjunsutha12@gmail.com">
               <Mail size={17} /> arjunsutha12@gmail.com
             </a>
