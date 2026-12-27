@@ -4079,5 +4079,5 @@ nav a:hover {
 /* Let's Talk */
 .nav-button {
   margin-left: 40px;
-  flex-shrink: 0;
+  flex-shrink: 1;
 }
