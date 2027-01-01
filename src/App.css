@@ -4366,3 +4366,248 @@ nav a:hover {
     min-height: 370px !important;
   }
 }
+
+/* =========================================
+   SPACE SURVIVAL GAME
+========================================= */
+
+.space-game-section {
+  position: relative;
+  width: 100%;
+  padding: 110px 6%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #17104455, transparent 65%);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+}
+
+.space-game-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.space-game-tag {
+  display: inline-block;
+  color: #22d3ee;
+  font-family: "Orbitron", sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
+
+.space-game-heading h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(30px, 5vw, 55px);
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin: 0 0 15px;
+  color: #fff;
+  text-shadow: 0 0 25px #8b5cf688;
+}
+
+.space-game-heading h2 span {
+  color: #22d3ee;
+}
+
+.space-game-heading p {
+  color: #a5b4c8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.space-game-panel {
+  width: min(100%, 470px);
+  margin: auto;
+  padding: 18px;
+  border: 1px solid #22d3ee55;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #11152b, #090b19);
+  box-shadow:
+    0 0 35px #22d3ee18,
+    0 0 80px #8b5cf622,
+    inset 0 0 25px #ffffff05;
+}
+
+.space-game-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 12px 17px;
+}
+
+.space-game-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.space-game-stats small {
+  color: #94a3b8;
+  font-family: "Orbitron", sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.space-game-stats strong {
+  color: #22d3ee;
+  font-family: "Orbitron", sans-serif;
+  font-size: 22px;
+  text-shadow: 0 0 12px #22d3ee88;
+}
+
+.space-game-screen {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 440px;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid #8b5cf655;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 30%, #31205b55, transparent 45%),
+    radial-gradient(circle at 20% 80%, #164e6355, transparent 35%),
+    #050713;
+}
+
+.game-stars {
+  position: absolute;
+  inset: 10px 0 auto;
+  color: #a5f3fc77;
+  font-size: 13px;
+  letter-spacing: 5px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.game-asteroid {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 29px;
+  filter: drop-shadow(0 0 9px #fb7185);
+  z-index: 2;
+}
+
+.game-spaceship {
+  position: absolute;
+  bottom: 48px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  filter: drop-shadow(0 0 12px #22d3ee);
+  z-index: 3;
+  transition: left 0.04s linear;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #030611d9;
+  backdrop-filter: blur(7px);
+  text-align: center;
+}
+
+.game-overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-overlay-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 12px #22d3ee);
+}
+
+.game-overlay-content h3 {
+  color: #fff;
+  font-family: "Orbitron", sans-serif;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+.game-overlay-content p {
+  color: #a5b4c8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.game-overlay-content button {
+  margin-top: 18px;
+  padding: 13px 25px;
+  border: 1px solid #22d3ee;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #0891b2, #7c3aed);
+  color: #fff;
+  font-family: "Orbitron", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #22d3ee55;
+  transition: 0.25s ease;
+}
+
+.game-overlay-content button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px #22d3ee99;
+}
+
+.space-game-controls {
+  max-width: 340px;
+  margin: 18px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.space-game-controls button {
+  width: 48px;
+  height: 43px;
+  border: 1px solid #22d3ee77;
+  border-radius: 9px;
+  background: #10172b;
+  color: #22d3ee;
+  font-size: 25px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.space-game-controls span {
+  color: #94a3b8;
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .space-game-section {
+    padding: 75px 15px;
+  }
+
+  .space-game-panel {
+    padding: 12px;
+  }
+
+  .space-game-screen {
+    height: 420px;
+  }
+
+  .space-game-heading p {
+    max-width: 300px;
+    margin: 12px auto;
+  }
+}

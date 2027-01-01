@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import SpaceIntro from "./SpaceIntro";
+import SpaceSurvival from "./SpaceSurvival";
 
 import {
   motion,
@@ -1173,6 +1174,10 @@ function App() {
             </a>
           </div>
         </section>
+
+        {/* SPACE SURVIVAL GAME */}
+
+        <SpaceSurvival />
 
         {/* FOOTER */}
 
