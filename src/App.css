@@ -2289,6 +2289,78 @@ footer {
 .certificate-view:hover {
   color: #fff;
 }
+/* Certificate click fix */
+.certificate-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.certificate-info {
+  position: relative;
+  z-index: 5;
+}
+
+.certificate-view {
+  position: relative;
+  z-index: 10;
+  cursor: pointer;
+  pointer-events: auto;
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  touch-action: manipulation;
+}
+
+/* Certificate popup */
+.certificate-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  cursor: zoom-out;
+}
+
+.certificate-modal img {
+  max-width: 90%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  cursor: default;
+}
+
+.certificate-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  z-index: 100000;
+  color: white;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid #00eaff;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .certificate-modal {
+    padding: 12px;
+  }
+
+  .certificate-modal img {
+    max-width: 96%;
+    max-height: 80vh;
+  }
+}
 
 /* INTERNSHIP */
 

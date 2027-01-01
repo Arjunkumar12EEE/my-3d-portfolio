@@ -414,13 +414,13 @@ function CertificateCard({ certificate }) {
           onClick={() => setShowCertificate(false)}
         >
           <button
-            className="certificate-close"
-            onClick={() => setShowCertificate(false)}
-            aria-label="Close certificate"
-          >
-            <X size={25} />
-          </button>
-
+  type="button"
+  className="certificate-view"
+  onClick={() => setShowCertificate(true)}
+>
+  <ExternalLink size={16} />
+  View Certificate
+</button>
           <img
             src={certificate.image}
             alt={certificate.title}
